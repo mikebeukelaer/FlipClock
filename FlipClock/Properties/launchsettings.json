@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "FlipClock": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "isProduction": "false"
+      }
+    },
+    "FlipClock Prod": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "isProduction": "true"
+      }
+    }
+  }
+}
