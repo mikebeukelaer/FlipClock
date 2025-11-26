@@ -90,7 +90,7 @@ namespace FlipClock
                 ampm = "pm";
             }
 
-
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
             graphics.Clear(Color.Transparent);
             graphics.FillRectangle(new SolidBrush(Color.FromArgb(35, 255, 255, 255)), this.ClientRectangle);
 
@@ -118,7 +118,7 @@ namespace FlipClock
             rect = new Rectangle(left, 0, digitSize, 70);
             rectf = new RectangleF(left, 0, digitSize, 70);
             FillRoundedRectangle(graphics, new SolidBrush(Color.Black), rect, radius);
-            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
+            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf,new StringFormat { Alignment = StringAlignment.Center});
 
             rect = new Rectangle(left + digitSize + spacer, 25, colonSize, 5);
             graphics.FillRectangle(new SolidBrush(Color.White), rect);
@@ -126,7 +126,7 @@ namespace FlipClock
             rect = new Rectangle(left + digitSize + spacer, 45, colonSize, 5);
             graphics.FillRectangle(new SolidBrush(Color.White), rect);
 
-            left = left + digitSize + spacer + colonSize;
+            left = left + digitSize + spacer + colonSize + spacer;
 
             var outputMins = minutes.ToString("00");
             l = outputMins[0];
@@ -135,14 +135,14 @@ namespace FlipClock
             rect = new Rectangle(left, 0, digitSize, 70);
             rectf = new RectangleF(left, 0, digitSize, 70);
             FillRoundedRectangle(graphics, new SolidBrush(Color.Black), rect, radius);
-            graphics.DrawString(l.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
+            graphics.DrawString(l.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf,new StringFormat { Alignment = StringAlignment.Center});
 
             left = left + digitSize + spacer;
 
             rect = new Rectangle(left, 0,digitSize, 70);
             rectf = new RectangleF(left, 0, digitSize, 70);
             FillRoundedRectangle(graphics, new SolidBrush(Color.Black), rect, radius);
-            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
+            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf, new StringFormat { Alignment = StringAlignment.Center });
 
             rect = new Rectangle(left + digitSize + spacer, 25, colonSize, 5);
             graphics.FillRectangle(new SolidBrush(Color.White), rect);
@@ -159,14 +159,14 @@ namespace FlipClock
             rect = new Rectangle(left, 0, digitSize, 70);
             rectf = new RectangleF(left, 0, digitSize, 70);
             FillRoundedRectangle(graphics, new SolidBrush(Color.Black), rect, radius);
-            graphics.DrawString(l.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
+            graphics.DrawString(l.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf, new StringFormat { Alignment = StringAlignment.Center });
 
             left = left + digitSize + spacer;
 
             rect = new Rectangle(left, 0, digitSize, 70);
             rectf = new RectangleF(left, 0, digitSize, 70);
             FillRoundedRectangle(graphics, new SolidBrush(Color.Black), rect, radius);
-            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
+            graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf, new StringFormat { Alignment = StringAlignment.Center });
             graphics.Dispose();
         }
         private void SetShape()
@@ -192,7 +192,7 @@ namespace FlipClock
             //graphics.Clear(Color.Transparent);
             //graphics.FillRectangle(new SolidBrush(Color.FromArgb(35, 255, 255, 255)), this.ClientRectangle);
 
-            var radius = 6;
+            var radius = 5;
             var left = 0;
             var digitSize = 40;
             var spacer = 1;
@@ -266,8 +266,12 @@ namespace FlipClock
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            if(_bitmap != null)
+            if (_bitmap != null)
+            {
+
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
                 e.Graphics.DrawImage(_bitmap, 0, 0);
+            }
 
         }
 

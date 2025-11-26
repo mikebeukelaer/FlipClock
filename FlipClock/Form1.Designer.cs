@@ -36,7 +36,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(259, 69);
+            ClientSize = new Size(259, 75);
             FormBorderStyle = FormBorderStyle.None;
             Name = "Form1";
             ShowInTaskbar = false;
