@@ -17,6 +17,7 @@ namespace FlipClock
         [DllImport("user32.dll", SetLastError = true)]
         public static extern int GetWindowLong(IntPtr hWnd, int nIndex);
         private Bitmap _bitmap;
+        
 
         public Form1()
         {
@@ -36,7 +37,8 @@ namespace FlipClock
             base.OnShown(e);
             IntPtr handle = this.Handle;
             int exStyle = GetWindowLong(handle, GWL_EXSTYLE);
-            SetWindowLong(handle, GWL_EXSTYLE, exStyle | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+            SetWindowLong(handle, GWL_EXSTYLE, exStyle | WS_EX_TOOLWINDOW);
+            
         }
         private void DrawClock()
         {
@@ -167,6 +169,99 @@ namespace FlipClock
             graphics.DrawString(r.ToString(), new Font("Calculator", 45, FontStyle.Bold), new SolidBrush(Color.White), rectf);
             graphics.Dispose();
         }
+        private void SetShape()
+        {
+            
+            
+            
+            
+            //if (_bitmap == null)
+            //    _bitmap = new Bitmap(this.ClientRectangle.Width, this.ClientRectangle.Height);
+
+            //var graphics = Graphics.FromImage(_bitmap);
+            var ampm = "am";
+            var hours = DateTime.Now.Hour;
+            var hour = hours % 12;
+            if (hour == 0)
+            {
+                hour = 12;
+                ampm = "pm";
+            }
+
+
+            //graphics.Clear(Color.Transparent);
+            //graphics.FillRectangle(new SolidBrush(Color.FromArgb(35, 255, 255, 255)), this.ClientRectangle);
+
+            var radius = 6;
+            var left = 0;
+            var digitSize = 40;
+            var spacer = 1;
+            var colonSize = 5;
+
+            var minutes = DateTime.Now.Minute;
+            var seconds = DateTime.Now.Second;
+            var output = $"{hour.ToString("00")}:{minutes.ToString("00")}:{seconds.ToString("00")}";
+
+            var outputHours = hour.ToString("00");
+            var l = outputHours[0];
+            var r = outputHours[1];
+
+            var rect = new Rectangle(left, 0, digitSize, 70);
+            var rectf = new RectangleF(left, 0, digitSize, 70);
+           
+            var graphicsPath = new GraphicsPath();
+            graphicsPath.AddPath( RoundedRect( rect,radius),false);
+            
+
+            left = left + digitSize + spacer;
+            rect = new Rectangle(left, 0, digitSize, 70);
+            graphicsPath.AddPath(RoundedRect(rect, radius), false);
+
+            rectf = new RectangleF(left + digitSize + spacer, 25, colonSize, 5);
+            graphicsPath.AddRectangle(rectf);
+
+            rectf = new RectangleF(left + digitSize + spacer, 45, colonSize, 5);
+            graphicsPath.AddRectangle(rectf);
+
+            left = left + digitSize + spacer + colonSize;
+
+            var outputMins = minutes.ToString("00");
+            l = outputMins[0];
+            r = outputMins[1];
+
+            rect = new Rectangle(left, 0, digitSize, 70);
+            rectf = new RectangleF(left, 0, digitSize, 70);
+            graphicsPath.AddPath(RoundedRect(rect, radius), false);
+
+            left = left + digitSize + spacer;
+            rect = new Rectangle(left, 0, digitSize, 70);
+            rectf = new RectangleF(left, 0, digitSize, 70);
+            graphicsPath.AddPath(RoundedRect(rect, radius), false);
+
+            rectf = new RectangleF(left + digitSize + spacer, 25, colonSize, 5);
+            graphicsPath.AddRectangle(rectf);
+
+            rectf = new RectangleF(left + digitSize + spacer, 45, colonSize, 5);
+            graphicsPath.AddRectangle(rectf);
+
+            left = left + digitSize + spacer + colonSize;
+
+            var outputSeconds = seconds.ToString("00");
+            l = outputSeconds[0];
+            r = outputSeconds[1];
+
+            rect = new Rectangle(left, 0, digitSize, 70);
+            graphicsPath.AddPath(RoundedRect(rect, radius), false);
+
+            left = left + digitSize + spacer;
+
+            rect = new Rectangle(left, 0, digitSize, 70);
+            rectf = new RectangleF(left, 0, digitSize, 70);
+
+            graphicsPath.AddPath(RoundedRect(rect, radius), false);
+
+            this.Region = new Region(graphicsPath);
+        }
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -178,6 +273,9 @@ namespace FlipClock
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            //  var p = RoundedRect(this.ClientRectangle, 10);
+            //  this.Region = new Region(p);
+            SetShape();
             timer1.Tick += Timer1_Tick;
             timer1.Interval = 1000;
             timer1.Start();
